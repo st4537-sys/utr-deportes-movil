@@ -40,7 +40,6 @@ export const apiFetch = async (endpoint, options = {}) => {
   const response = await fetch(`${BASE_URL}${endpoint}`, config);
   const data = await response.json().catch(() => null);
 
-  // 401 Unauthorized: limpiar credenciales, resetear sesión y volver a Login
   if (response.status === 401) {
     await SecureStore.deleteItemAsync('user_token');
     await SecureStore.deleteItemAsync('user_data');
@@ -52,7 +51,6 @@ export const apiFetch = async (endpoint, options = {}) => {
     );
   }
 
-  // 403 Forbidden: acceso restringido por rol o permisos
   if (response.status === 403) {
     const msg =
       data?.message || 'Acceso restringido (403): no tienes permisos para este recurso.';

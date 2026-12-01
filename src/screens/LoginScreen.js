@@ -8,8 +8,14 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
+  Image,
 } from 'react-native';
+import CanchaHeader from '../components/CanchaHeader';
 import { useAuth } from '../context/AuthContext';
+
+const HERO_SPORTS_IMG =
+  'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80';
 
 export default function LoginScreen({ navigation }) {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -24,7 +30,7 @@ export default function LoginScreen({ navigation }) {
   const handleSubmit = async () => {
     setError('');
     if (!form.email.trim() || !form.password.trim()) {
-      setError('Todos los campos son obligatorios.');
+      setError('Ingresa tu correo electrónico y contraseña.');
       return;
     }
 
@@ -43,16 +49,32 @@ export default function LoginScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
-      <View style={styles.card}>
-        <Text style={styles.title}>UTR Deportes</Text>
-        <Text style={styles.subtitle}>Inicia sesión con tu cuenta institucional</Text>
+      <CanchaHeader rightText="UTR · Deportes" />
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.heroCard}>
+          <Image
+            source={{ uri: HERO_SPORTS_IMG }}
+            style={styles.heroImage}
+            resizeMode="cover"
+          />
+        </View>
+
+        <Text style={styles.title}>Vuelve a la cancha.</Text>
+        <Text style={styles.subtitle}>
+          Inicia sesión para solicitar material deportivo.
+        </Text>
 
         {error ? <Text style={styles.errorBox}>{error}</Text> : null}
 
-        <Text style={styles.label}>Correo Institucional</Text>
+        <Text style={styles.label}>Correo electrónico</Text>
         <TextInput
           style={styles.input}
-          placeholder="alumno@equipo-b2.utr"
+          placeholder="nombre@utr.edu.mx"
+          placeholderTextColor="#9a98ab"
           autoCapitalize="none"
           keyboardType="email-address"
           value={form.email}
@@ -63,6 +85,7 @@ export default function LoginScreen({ navigation }) {
         <TextInput
           style={styles.input}
           placeholder="••••••••"
+          placeholderTextColor="#9a98ab"
           secureTextEntry
           value={form.password}
           onChangeText={(text) => handleChange('password', text)}
@@ -74,51 +97,118 @@ export default function LoginScreen({ navigation }) {
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color="#ffffff" />
           ) : (
-            <Text style={styles.buttonText}>Entrar</Text>
+            <Text style={styles.buttonText}>Iniciar sesión</Text>
           )}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => navigation.navigate('Register')} style={styles.linkBtn}>
-          <Text style={styles.linkText}>¿No tienes cuenta? Regístrate aquí</Text>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Register')}
+          style={styles.linkBtn}
+        >
+          <Text style={styles.linkText}>
+            ¿Primera vez aquí? <Text style={styles.linkBold}>Crea una cuenta</Text>
+          </Text>
         </TouchableOpacity>
-      </View>
+
+        <Text style={styles.footerText}>Universidad Tecnológica El Retoño</Text>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f4f6f9', justifyContent: 'center', padding: 20 },
-  card: { backgroundColor: '#fff', padding: 24, borderRadius: 12, elevation: 3 },
-  title: { fontSize: 24, fontWeight: 'bold', color: '#0f172a', textAlign: 'center' },
-  subtitle: { fontSize: 14, color: '#64748b', textAlign: 'center', marginBottom: 20 },
-  label: { fontSize: 14, fontWeight: '600', color: '#1e293b', marginBottom: 4 },
+  container: {
+    flex: 1,
+    backgroundColor: '#f8f7fc',
+  },
+  scrollContent: {
+    flexGrow: 1,
+    padding: 20,
+  },
+  heroCard: {
+    backgroundColor: '#ebe6fa',
+    borderRadius: 18,
+    overflow: 'hidden',
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#e0d9f6',
+  },
+  heroImage: {
+    width: '100%',
+    height: 150,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#181824',
+    letterSpacing: -0.4,
+    marginBottom: 6,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#6b6b7b',
+    marginBottom: 20,
+    lineHeight: 20,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#181824',
+    marginBottom: 6,
+  },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 8,
-    padding: 12,
+    borderColor: '#e6e4f0',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     marginBottom: 14,
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#ffffff',
+    color: '#181824',
+    fontSize: 15,
   },
   button: {
-    backgroundColor: '#2563eb',
-    padding: 14,
-    borderRadius: 8,
+    backgroundColor: '#493db3',
+    paddingVertical: 14,
+    borderRadius: 10,
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: 4,
   },
-  buttonDisabled: { backgroundColor: '#94a3b8' },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  buttonDisabled: {
+    opacity: 0.55,
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontWeight: '700',
+    fontSize: 15,
+  },
   errorBox: {
     backgroundColor: '#fee2e2',
     color: '#b91c1c',
-    padding: 10,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 10,
     marginBottom: 14,
     fontSize: 13,
+    fontWeight: '500',
   },
-  linkBtn: { marginTop: 18, alignItems: 'center' },
-  linkText: { color: '#2563eb', fontWeight: '600' },
+  linkBtn: {
+    marginTop: 18,
+    alignItems: 'center',
+  },
+  linkText: {
+    color: '#6b6b7b',
+    fontSize: 13,
+  },
+  linkBold: {
+    color: '#493db3',
+    fontWeight: '700',
+  },
+  footerText: {
+    textAlign: 'center',
+    color: '#8e8ea0',
+    fontSize: 11,
+    marginTop: 24,
+  },
 });
